@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+**[History operations](History-operations)**
+
 **Getting started**
 - [Installation and first site](Installation-and-first-site)
 - [Mapping your sensors](Mapping-your-sensors)
