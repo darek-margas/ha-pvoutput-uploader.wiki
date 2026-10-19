@@ -15,6 +15,7 @@
 
 **Reference**
 - [Recipes](Recipes)
+- [Shared setups](Shared-setups)
 - [Entities reference](Entities-reference)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 

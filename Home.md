@@ -44,6 +44,7 @@ limit shared so history never delays live data.
 | [PVOutput history in Home Assistant](PVOutput-history-in-Home-Assistant) | Downloading PVOutput's history into statistics |
 | [Rate limits](Rate-limits) | How the hourly request limit is shared |
 | [Recipes](Recipes) | IoTaWatt alongside, Victron battery state, automations, dashboard cards |
+| [Shared setups](Shared-setups) | Ready-made field mappings for inverter and battery integrations, to import |
 | [Entities reference](Entities-reference) | Every sensor, switch, select and button |
 | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) | Unknown values, rejected samples, debug logging |
 
