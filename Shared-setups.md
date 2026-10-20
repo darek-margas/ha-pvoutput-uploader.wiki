@@ -11,6 +11,14 @@ Setups live in two places:
 - **This page**: anyone can add one directly. Quicker to share; checked only by the
   person who posts it.
 
+## Setups in the repository
+
+| Integration | Hardware | File |
+|---|---|---|
+| [Sigenergy Local Modbus](https://github.com/TypQxQ/Sigenergy-Local-Modbus) (TypQxQ) | Sigenergy SigenStor | [`sigenergy-modbus.yaml`](https://github.com/darek-margas/ha-pvoutput-uploader/blob/main/setups/sigenergy-modbus.yaml) |
+
+Open the file, use **Raw** to copy it, and paste it into **Import configuration**.
+
 ## Using a setup
 
 1. Copy the YAML of your integration below (or from `setups/`).
