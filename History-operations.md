@@ -113,6 +113,14 @@ being caught up, a reupload) replace what was read first. Missed days are caught
 far back PVOutput has detail and tells you if part of the range has none, then reads the
 days in the background, at the pace the hourly limit allows, with a progress sensor.
 
+### PVOutput as an offsite backup
+
+Everything sent to PVOutput stays there, outside your house. Move to a new Home
+Assistant installation, or lose its database, and **Download history from PVOutput**
+brings years of energy history back into statistics and the Energy dashboard. Together
+with **Export configuration** (the field mappings, without the API key), a new
+installation is back where it was: import the configuration, download the history.
+
 ### 10. A live sensor with a full past
 
 Set a field to **Download** and you get a live *from PVOutput* sensor. Its statistics
