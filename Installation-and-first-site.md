@@ -2,12 +2,18 @@
 
 ## Install
 
-1. In HACS, add `https://github.com/darek-margas/ha-pvoutput-uploader` as a custom
-   repository of type *Integration*.
-2. Install **PVOutput Uploader** and restart Home Assistant.
+PVOutput Uploader is in HACS's default list, so no custom repository is needed:
+
+1. In HACS, search for **PVOutput Uploader** and download it. Or open it in HACS
+   directly:
+   [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=darek-margas&repository=ha-pvoutput-uploader&category=integration)
+2. Restart Home Assistant.
 
 Betas are published as GitHub pre-releases; HACS offers them only with *Show beta
 versions* turned on for the integration.
+
+**Added it as a custom repository earlier?** Nothing to do: it keeps updating the same
+way.
 
 ## Add a PV site
 
