@@ -4,12 +4,9 @@ Ready-made field mappings for inverter, battery and energy-monitor integrations.
 one into **Configure → Import configuration** instead of mapping every sensor by hand.
 No setup contains an API key or system ID: an export never does.
 
-Setups live in two places:
-
-- **[`setups/` in the repository](https://github.com/darek-margas/ha-pvoutput-uploader/tree/main/setups)**:
-  added by pull request and checked by the tests, so they always import cleanly.
-- **This page**: anyone can add one directly. Quicker to share; checked only by the
-  person who posts it.
+Setups are kept in
+**[`setups/` in the repository](https://github.com/darek-margas/ha-pvoutput-uploader/tree/main/setups)**,
+where the tests check that each one imports cleanly, and are listed below.
 
 ## Setups in the repository
 
@@ -37,10 +34,13 @@ Extended (v7-v12) and battery (b1-b6) fields need a PVOutput donor account.
 ## Sharing yours
 
 1. **Configure → Export configuration**, copy the YAML.
-2. Add a section below: the integration (with a link) and its version, the hardware, and
-   anything to know (sensors to enable, units, donor-only fields). Leave `settings:` out
-   unless they matter.
-3. Or open a pull request adding `setups/<integration>-<variant>.yaml`.
+2. Open a **[Share a setup](https://github.com/darek-margas/ha-pvoutput-uploader/issues/new?template=shared_setup.yml)**
+   issue and paste it. The form asks for the integration and its version, your hardware,
+   and anything others should know. The setup is then added to the repository and
+   listed above. No fork or pull request needed.
+
+Familiar with GitHub? A pull request adding `setups/<integration>-<variant>.yaml` works
+too; see the [setups README](https://github.com/darek-margas/ha-pvoutput-uploader/tree/main/setups).
 
 Prefer the integration's default entity IDs, so most sensors are found without picking.
 See [Mapping your sensors](Mapping-your-sensors) for what each field expects.
@@ -82,17 +82,3 @@ fields:
     constant: 10000
     name: Battery Size
 ```
-
-<!--
-Add your setup below, in this shape:
-
-## <Integration name> (<variant, e.g. Modbus or MQTT>)
-
-Integration: <link>, version <x.y>
-Hardware: <models>
-Notes: <sensors to enable, units, donor-only fields>
-
-```yaml
-<paste from Export configuration>
-```
--->
