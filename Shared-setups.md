@@ -13,7 +13,8 @@ where the tests check that each one imports cleanly, and are listed below.
 | Integration | Hardware | File |
 |---|---|---|
 | [Sigenergy Local Modbus](https://github.com/TypQxQ/Sigenergy-Local-Modbus) (TypQxQ) | Sigenergy SigenStor | [`sigenergy-modbus.yaml`](https://github.com/darek-margas/ha-pvoutput-uploader/blob/main/setups/sigenergy-modbus.yaml): lifetime counters, battery fields b1-b5 |
-| [Sigenergy Local Modbus](https://github.com/TypQxQ/Sigenergy-Local-Modbus) (TypQxQ) | Sigenergy SigenStor | [`sigenergy-modbus-extended.yaml`](https://github.com/darek-margas/ha-pvoutput-uploader/blob/main/setups/sigenergy-modbus-extended.yaml): daily counters, battery and grid in extended fields v7-v12 ([live example](https://www.pvoutput.org/intraday.jsp?sid=9778)) |
+| [Sigenergy Local Modbus](https://github.com/TypQxQ/Sigenergy-Local-Modbus) (TypQxQ) | Sigenergy SigenStor | [`sigenergy-modbus-extended.yaml`](https://github.com/darek-margas/ha-pvoutput-uploader/blob/main/setups/sigenergy-modbus-extended.yaml): battery and grid in extended fields v7-v12 ([live example](https://www.pvoutput.org/intraday.jsp?sid=9778)) |
+| [SolarEdge Modbus Multi](https://github.com/WillCodeForCats/solaredge-modbus-multi) | SolarEdge inverter with meter | [`solaredge-modbus-multi.yaml`](https://github.com/darek-margas/ha-pvoutput-uploader/blob/main/setups/solaredge-modbus-multi.yaml): consumption (v3, v4) from your own calculated sensors |
 
 Open the file, use **Raw** to copy it, and paste it into **Import configuration**.
 
