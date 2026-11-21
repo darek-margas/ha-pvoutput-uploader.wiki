@@ -26,6 +26,7 @@ integration (it is named after the system ID).
 | PVOutput does not confirm a status | Only confirmed statuses count as sent; the rest are retried for two hours. |
 | PVOutput rejects one value (e.g. power too high, generation at night) | The status is sent again without that value, counted as **Partly sent**, and stays unsent for a reupload. |
 | Integration disabled, reloaded or reinstalled, for less time than the recorder keeps | On start, the log is filled from the recorder for the whole stop (about 2 days of history per minute) and the backlog is sent. |
+| Home Assistant backup (the recorder's database is locked while it is copied) | Recording waits until the recorder has written everything it queued during the lock, then reads the period as usual. Uploads of what was already read carry on. |
 | Home Assistant itself off | Nothing is recorded meanwhile. An energy counter that kept counting is caught up when it reports again; individual readings in between cannot be recreated. |
 
 ## You use the Configure menu when

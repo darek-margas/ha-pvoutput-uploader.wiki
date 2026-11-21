@@ -52,6 +52,17 @@ Check, in order: the **Uploading** switch, **Rate limit pause until**, **Last er
 and that the fields' select is on **Send**. A field sensor whose
 `configured_to_send` is false says why in `not_configured_to_send_because`.
 
+**Some values missing for a few slots around the nightly backup (before 0.1.10b2).**
+While Home Assistant makes a backup it locks the recorder's database; a 4 GB backup held
+it for about 25 minutes. Reads wait for the lock, and the first read after it ran while
+the recorder was still writing the states it had queued, so a few slots were built from
+incomplete history (seen: battery values missing at 05:00 and 05:05 after a 04:45 backup).
+0.1.10b2 waits for the recorder to catch up. To repair slots already sent, rebuild them
+from the recorder (within its keep days, 10 by default): **Configure → Import history from
+Home Assistant** for that period, with *Replace recorded values* and *Send to PVOutput*
+on. **Reupload history** alone resends the stored values, so it would not add the
+missing ones.
+
 **Battery fields are not sent.**
 b1 must be configured and set to Send; PVOutput ignores b2-b6 without it.
 
