@@ -50,8 +50,11 @@ recorded.
   say why).
 
 Battery fields go in the same batches as all other fields, 100 statuses per request on
-a donor account. PVOutput documents them only for single statuses, but its batch
-service takes them (tested).
+a donor account, **if b6 is configured**. PVOutput documents them only for single
+statuses; its batch service stores them only from a status with a b6 value, and
+without one answers "added" and drops them all. A status with battery values and no
+b6 is therefore sent on its own, one request each: fine for live statuses, slow for a
+backlog. A fixed b6 (**3 Enabled**) is enough to keep battery history in batches.
 
 ### b6 when the battery does not report a state
 

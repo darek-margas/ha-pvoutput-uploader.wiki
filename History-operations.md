@@ -81,9 +81,9 @@ month does not disturb the energy another uploader sent.
 
 ### 6. Fast enough to be practical
 
-Statuses go 100 per request on a donor account, **battery fields included** (PVOutput
-documents battery fields only for single statuses, but its batch service takes them;
-tested). Three weeks of 5-minute statuses with battery data take about 61 requests,
+Statuses go 100 per request on a donor account, **battery fields included** when b6
+is configured (PVOutput's batch service keeps battery values only from a status with a
+b6 value; without b6 each battery status goes on its own). Three weeks of 5-minute statuses with battery data take about 61 requests,
 which is minutes, not days. The hourly limit is shared so that history never delays
 live statuses; see [Rate limits](Rate-limits).
 
