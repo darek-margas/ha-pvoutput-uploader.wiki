@@ -48,6 +48,45 @@ For b4/b5 (lifetime charge and discharge), a battery monitor rarely has counters
 `integration` sensor (Riemann sum) of charge and discharge power works, ideally with
 `restore` so it survives restarts.
 
+## Export rate that depends on volume
+
+PVOutput's tariff editor takes fixed rates per time of day. A feed-in tariff that drops
+with volume, say 20c for the first 10 kWh of the day, 5c after that and 1c for
+everything once the month passes 100 kWh, does not fit it. Home Assistant can work out
+the rate in force at each moment, and the integration sends it as an extended field
+with every status.
+
+Start with two Utility Meter helpers on a lifetime export counter (one that never
+resets, `state_class: total_increasing`): one with a daily reset cycle, one monthly.
+They take care of midnight, the first of the month and restarts.
+
+Then a Template helper (sensor, unit `c/kWh`, state class `measurement`):
+
+```
+{% set day = states('sensor.export_today_meter') | float(0) %}
+{% set month = states('sensor.export_this_month_meter') | float(0) %}
+{% if month >= 100 %}1{% elif day < 10 %}20{% else %}5{% endif %}
+```
+
+Set its availability (under additional options) to
+
+```
+{{ has_value('sensor.export_today_meter') and has_value('sensor.export_this_month_meter') }}
+```
+
+Without it, the template reads 0 kWh while the meters load after a restart and reports
+20c for an afternoon that is long past the first 10 kWh.
+
+Map the template to a free extended field (v7-v12, donor) with *Average*. The slot in
+which a threshold is crossed gets a time-weighted mix of the two rates. That is not
+exact, since export is not even within five minutes, but the error is one slot a day.
+*Last value* would price the whole slot at the new rate.
+
+The rate is an ordinary recorded sensor, so Import history rebuilds it for past days
+within the recorder's keep days. The same template also works as the export price in
+Home Assistant's Energy dashboard, which then keeps an exact compensation counter to
+check PVOutput against.
+
 ## Pause uploads at night, or during maintenance
 
 ```yaml
